@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Open Obsidian note</title>
+  <style>
+    body { margin: 0; }
+    .page { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 24px; box-sizing: border-box; background: #070807; color: #f7ffe8; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; }
+    .card { width: min(520px, 100%); border: 1px solid rgba(200, 230, 50, 0.35); border-radius: 18px; padding: 28px; background: linear-gradient(180deg, rgba(22, 26, 18, 0.96), rgba(8, 10, 7, 0.96)); box-shadow: 0 0 40px rgba(200, 230, 50, 0.12); }
+    .eyebrow { margin: 0 0 10px; color: #c8e632; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; }
+    h1 { margin: 0 0 16px; font-size: 30px; line-height: 1.1; }
+    .note { margin: 0 0 22px; color: #dbe6c4; overflow-wrap: anywhere; line-height: 1.5; }
+    .button { display: block; width: 100%; box-sizing: border-box; border-radius: 12px; padding: 16px 18px; background: #c8e632; color: #111; font-weight: 800; text-align: center; text-decoration: none; }
+    .fallback { margin: 18px 0 0; color: #aeb89c; line-height: 1.45; }
+    code { color: #c8e632; }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <section class="card">
+      <p class="eyebrow" id="vaultLabel">The Agency Vault</p>
+      <h1 id="title">Open Obsidian note</h1>
+      <p class="note" id="note"></p>
+      <a class="button" id="button" href="#">Open in Obsidian</a>
+      <p class="fallback" id="fallback">If it does not open automatically, tap the button.</p>
+    </section>
+  </main>
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const vault = params.get('vault') || 'The Agency';
+    const file = (params.get('file') || '').replace(/^\/+/, '').replace(/\\/g, '/');
+    const title = document.getElementById('title');
+    const note = document.getElementById('note');
+    const button = document.getElementById('button');
+    const fallback = document.getElementById('fallback');
+    document.getElementById('vaultLabel').textContent = vault + ' Vault';
+
+    if (!file) {
+      title.textContent = 'Missing Obsidian file';
+      note.innerHTML = 'Add <code>?file=Path%2FNote.md</code> to this URL.';
+      button.style.display = 'none';
+      fallback.textContent = '';
+    } else {
+      const obsidianUrl = 'obsidian://open?vault=' + encodeURIComponent(vault) + '&file=' + encodeURIComponent(file);
+      note.textContent = file;
+      button.href = obsidianUrl;
+      setTimeout(() => { window.location.href = obsidianUrl; }, 250);
+    }
+  </script>
+</body>
+</html>
